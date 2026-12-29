@@ -2,7 +2,7 @@
 // tarcie na śniegu = tarcie z gry × pogoda × smar × miejsce. Mniej znaczy szybciej.
 export const POGODY = {
   mroz: { n: 'Mróz', st: '−12°', baza: 1.00, snieg: .30, o: 'Suchy śnieg skrzypi pod butami. Drobne kryształki trą o płozy jak papier ścierny.' },
-  puch: { n: 'Świeży puch', st: '−3°', baza: 1.10, snieg: 1.9, o: 'Miękko i głęboko. Płozy zapadają się, a śnieg lepi się do wszystkiego.' },
+  puch: { n: 'Świeży puch', st: '−3°', baza: 1.10, snieg: 1.25, o: 'Miękko i głęboko. Płozy zapadają się, a śnieg lepi się do wszystkiego.' },
   odwilz: { n: 'Odwilż', st: '+1°', baza: 1.12, snieg: .02, o: 'Mokro i ciężko. Woda pod płozami trzyma sanki jak przyssawka.' },
 };
 export const SMARY = {

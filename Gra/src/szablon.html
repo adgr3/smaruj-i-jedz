@@ -147,6 +147,15 @@ body:has(#warsztat[open]) :is(#menu,#pauza){opacity:0}
 @container(max-width:860px) and (orientation:portrait){#rek,.dotyk #rek{max-width:60cqw}}
 /* bardzo niski ekran (telefon z paskami aplikacji): stan smarowania zastępuje tytuł, żeby nic nie wypadło pod krawędź */
 @container(max-height:300px) and (orientation:landscape){#warsztat .stol{padding-top:8px;padding-bottom:6px;gap:2px 22px}#warsztat header{justify-content:flex-end}#warsztat h2{display:none}#warsztat .rzadek{position:absolute;top:8px;left:calc(clamp(18px,6cqw,96px) + var(--sl));right:calc(clamp(18px,6cqw,96px) + var(--sr) + 160px);justify-content:flex-start;gap:24px;font-size:15px}#warsztat .opcje button{min-height:38px}#t-plozy{height:74px}}
+/* cienie jako filtr na całym ekranie liczą się od nowa przy każdej zmianie prędkości; na telefonie wystarczy cień tekstu */
+.dotyk #hud{filter:none;text-shadow:0 0 3px #0009,0 1px 8px #000a}
+/* wynik: prawdziwe przyciski, żeby nie ginęły wśród napisów */
+#wynik .wybor{display:flex;flex-flow:row wrap;justify-content:flex-start;gap:10px;margin-top:12px}
+#wynik .wybor button,.dotyk #wynik .wybor button{min-height:48px;padding:8px 18px;border-radius:10px;border:2px solid #fff;background:#0b1220b8;color:#fff;opacity:1;font-size:17px;white-space:nowrap;text-decoration:none;justify-content:center}
+#wynik .wybor button[value=szczyt],.dotyk #wynik .wybor button[value=szczyt]{flex:0 0 100%;background:#fff;color:#0b1220;font-size:20px}
+#wynik .wybor button::before,#wynik .wybor button:focus::before{display:none}#wynik .wybor button:hover{background:#fff;color:#0b1220}#wynik .wybor button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+@container(max-height:520px) and (orientation:landscape){#wynik .lewa{width:46cqw}#wynik .pas{left:calc(var(--odstep) + var(--sl) + 46cqw + 3cqw)}#wynik .wybor{gap:8px;margin-top:4px}#wynik .wybor button,.dotyk #wynik .wybor button{min-height:44px;padding:4px 13px;font-size:15px;flex:1 1 auto}#wynik .wybor button[value=szczyt],.dotyk #wynik .wybor button[value=szczyt]{font-size:18px}}
+@container(max-height:300px) and (orientation:landscape){#w-wzor,#choragwie{display:none}#wynik .wybor button,.dotyk #wynik .wybor button{padding:4px 9px;font-size:14px}#w-licz{font-size:44px}#wynik .lewa,#wynik .pas{bottom:10px}#w-lista li:nth-child(n+3):not(.moj){display:none!important}}
 </style>
 </head>
 <body>
