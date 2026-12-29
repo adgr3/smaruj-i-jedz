@@ -471,7 +471,7 @@ function pokazWynik2() {
   const w = g.wynik; $('#w-tyt').textContent = tl((DRUGA ? [[8500, 'Zjazd, o którym się opowiada'], [4500, 'Porządny zjazd'], [1800, 'Dobry początek'], [0, 'Zjazd na rozgrzewkę']] : OCENA.slice(1)).find((o) => w.p >= o[0])[1]); $('#w-pow').textContent = [w.z ? tl(POW[w.z] || '') : '', DRUGA ? '' : tl(JB.jest ? 'Zjazdy na jabłuszku nie liczą się do rekordów.' : 'Zjazdy na nartosankach nie liczą się do rekordów.')].filter(Boolean).join(' '); $('#w-m').textContent = lb(w.m) + ' m'; $('#w-k').textContent = Math.round(w.k) + ' km/h' + (w.s ? ' + ' + tl('{0} za styl', w.s) : ''); $('#w-styl').textContent = w.opis;
   zwolnij(); $('#wynik').showModal(); G.uloz($('#wynik')); const T0 = performance.now(), P = $('#w-pkt'); let op = -1; const lec = () => { const f = REDUCE || HEAD ? 1 : Math.min(1, (performance.now() - T0) / 1300), n = Math.round(w.p * (1 - (1 - f) ** 3)); P.textContent = n; G.przebieg(w.m, 0, 1 - (1 - f) ** 3); if (n - op > w.p / 22) { op = n; D.raz('punkt', .25); } if (f < 1) requestAnimationFrame(lec); }; lec();
 }
-const rekord = () => { if (DRUGA) return; g.rekM = zapis.rek[0]?.m || 0; el.rek.textContent = `${WA.pogoda()}. ${WA.zestaw()}` + (zapis.rek[0] ? `. Rekord ${zapis.rek[0].p} pkt` : ''); };
+const rekord = () => { if (DRUGA) return; g.rekM = zapis.rek[0]?.m || 0; el.rek.textContent = WA.pogoda() + (zapis.rek[0]?.p > 0 ? `\nRekord ${zapis.rek[0].p} pkt` : ''); };
 // lekka bezwładność spojrzenia: ruch myszy trafia do zapasu (x, y), a głowa dogania go tłumioną sprężyną bez przeskoku (suma ruchu się zgadza, wynik nie zależy od fps)
 const BEZ = 21, bez = { x: 0, y: 0, vx: 0, vy: 0 }, bezStop = () => { bez.x = bez.y = bez.vx = bez.vy = 0; };
 function spojrz(dt) {
