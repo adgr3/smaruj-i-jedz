@@ -25,15 +25,21 @@ const hDrogi = (s) => 2.6 * Math.sin(s / 74) + 1.1 * Math.sin(s / 33 + 1), hPola
 export function wysokosc(x, z, g = gdzie(x, z)) { const d = Math.abs(g.d); if (d >= 60) return hPola(x, z); const t = smooth(9, 48, d); return hDrogi(g.s) * (1 - t) + hPola(x, z) * t; }
 export const strefa = (s) => s < 235 ? 'pole' : s < 590 ? 'las' : s < 850 ? 'wies' : s < 1120 ? 'pole' : 'las';
 /** Mandarynki, zaspy, bałwany i przeszkody. zas: jak daleko na boki da się wychylić za danym zaprzęgiem. */
-export function rozstaw(ziarno, od, zas) {
+export function rozstaw(ziarno, od, zas, trudno = false) {
   const L = los(ziarno), R = []; let s = od + 45, str = L() < .5 ? 1 : -1;
   while (s < META - 45) {
     const r = L(), str2 = -str;
-    if (r < .52) { const n = 4 + (L() * 3 | 0), A = zas * (.55 + L() * .4); for (let i = 0; i < n; i++) R.push({ t: 'mandarynka', s: s + i * 4.2, d: str * A * Math.sin((i + .6) / n * Math.PI) }); if (L() < .55) R.push({ t: 'zaspa', s: s + n * 2.1, d: str2 * zas * (.45 + L() * .3), r: 1.5 + L() * .5 }); s += n * 4.2 + 13; }
-    else if (r < .76) { const d = str * zas * (.3 + L() * .45); R.push({ t: 'zaspa', s: s + 4, d, r: 1.7 + L() * .5 }, { t: 'mandarynka', s: s + 11, d, wys: 1.1 }, { t: 'mandarynka', s: s + 14.5, d, wys: .75 }); s += 30; }
-    else if (r < .9) { R.push({ t: 'balwan', s: s + 5, d: str * zas * (.45 + L() * .4), r: .55 }); s += 24; }
+    if (r < (trudno ? .4 : .52)) { const n = 4 + (L() * 3 | 0), A = zas * (.55 + L() * .4); for (let i = 0; i < n; i++) R.push({ t: 'mandarynka', s: s + i * 4.2, d: str * A * Math.sin((i + .6) / n * Math.PI) }); if (L() < .55) R.push({ t: 'zaspa', s: s + n * 2.1, d: str2 * zas * (.45 + L() * .3), r: 1.5 + L() * .5 }); s += n * 4.2 + (trudno ? 7 : 13); }
+    else if (r < (trudno ? .58 : .76)) { const d = str * zas * (.3 + L() * .45); R.push({ t: 'zaspa', s: s + 4, d, r: 1.7 + L() * .5 }, { t: 'mandarynka', s: s + 11, d, wys: 1.1 }, { t: 'mandarynka', s: s + 14.5, d, wys: .75 }); s += trudno ? 22 : 30; }
+    else if (r < (trudno ? .7 : .9)) { R.push({ t: 'balwan', s: s + 5, d: str * zas * (.45 + L() * .4), r: .55 }); s += trudno ? 15 : 24; }
     else { for (let i = 0; i < 3; i++) R.push({ t: 'belka', s: s + i * 15, d: (i % 2 ? str2 : str) * zas * .72, r: .75 }, { t: 'mandarynka', s: s + i * 15, d: (i % 2 ? str : str2) * zas * .55 }); s += 54; }
     if (L() < .7) str = -str;
   }
-  return R.map((o) => { const [x, z] = obok(o.s, o.d); return { ...o, x, z }; });
+  // lód, pocztówki z ciekawostkami i dzieci ze śnieżkami
+  for (let q = od + 110; q < META - 60; q += (trudno ? 85 : 170) + L() * 60) R.push({ t: 'lod', s: q, d: (L() - .5) * 2, r: 3 });
+  for (let i = 0; i < 4; i++) R.push({ t: 'pocztowka', s: od + (META - od) * (.14 + i * .22 + L() * .07), d: (i % 2 ? 1 : -1) * zas * (.55 + L() * .25) });
+  for (let q = od + 80; q < META - 70; q += (strefa(q) === 'wies' ? 30 : strefa(q) === 'pole' ? 75 : 200) * (trudno ? 1 : 1.7) + L() * 14) if (strefa(q) !== 'las') R.push({ t: 'dzieciak', s: q, d: (L() < .5 ? -1 : 1) * 7, r: 0, kul: trudno ? 2 : 1 });
+  for (let q = od + 95; q < META - 60; q += (trudno ? 105 : 200) + L() * 50) if (strefa(q) === 'las') R.push({ t: 'dzik', s: q, d: (L() < .5 ? -1 : 1) * 9.5, r: .5 });
+  const PO = R.filter((o) => o.t === 'pocztowka'), wolne = (o) => !['belka', 'balwan'].includes(o.t) || !PO.some((q) => Math.abs(q.s - o.s) < 9 && Math.abs(q.d - o.d) < 2.6);
+  return R.filter(wolne).map((o) => { const [x, z] = obok(o.s, o.d); return { ...o, x, z }; });
 }

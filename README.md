@@ -6,7 +6,7 @@ Po włączeniu GitHub Pages z folderu `docs` gra działa pod adresem https://adg
 
 ## Druga gra: Kulig
 
-Adres: https://adgr3.github.io/smaruj-i-jedz/kulig/ (niecałe 3 MB). Jedziesz na sankach za maluchem, za ciągnikiem albo za końmi. Trzymasz palec po lewej lub prawej stronie ekranu, żeby się wychylić, a oba palce naraz hamują nogami. Zbierasz mandarynki, skaczesz przez zaspy i po trzeciej wywrotce kulig się kończy. Na komputerze: strzałki i spacja.
+Adres: https://adgr3.github.io/smaruj-i-jedz/kulig/ (ok. 3 MB). Jedziesz na sankach za maluchem, za ciągnikiem albo za końmi. Trzymasz palec po lewej lub prawej stronie ekranu, żeby się wychylić, a oba palce naraz hamują nogami. Zbierasz mandarynki (seria mnoży punkty), skaczesz przez zaspy, omijasz bele, zguby z zaprzęgu, dziki, lód i śnieżki, a po trzeciej wywrotce kulig się kończy. Kto cały czas hamuje, zrywa linę. Są dwa poziomy, łatwy i trudny, z osobnymi rekordami. Żółte pocztówki odkrywają 15 ciekawostek (`Kulig/src/fakty.js`, przy każdej źródło). Na komputerze: strzałki i spacja.
 
 Tylko w grze. Ciąganie sanek za autem lub ciągnikiem jest niebezpieczne, a na drogach publicznych zabronione.
 
